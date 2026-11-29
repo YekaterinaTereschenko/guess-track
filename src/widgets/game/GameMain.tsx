@@ -1,7 +1,8 @@
-import SongCard, { type CardState } from './SongCard'
+import SongCard from './SongCard'
+import type { CardState } from '../../entities/useGameStore'
 import TimerCard from './TimerCard'
-import type { Question } from '../entities/buildQuestions'
-import type { Track } from '../entities/getTracks'
+import type { Question } from '../../entities/buildQuestions'
+import type { Track } from '../../entities/getTracks'
 
 const colors = ['bg-accent', 'bg-pink', 'bg-ocean', 'bg-white'] as const
 
@@ -15,10 +16,10 @@ interface Props {
 
 export default function GameMain({ current, secondsLeft, total, getCardState, onAnswer }: Props) {
   return (
-    <div className="flex gap-6">
+    <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
       <TimerCard correct={current.correct} secondsLeft={secondsLeft} total={total} />
 
-      <div className="grid flex-1 min-w-0 auto-rows-fr grid-cols-2 gap-5">
+      <div className="grid min-w-0 flex-1 auto-rows-fr grid-cols-2 gap-3 lg:gap-5">
         {current.options.map((track, index) => (
           <SongCard
             key={track.trackId}

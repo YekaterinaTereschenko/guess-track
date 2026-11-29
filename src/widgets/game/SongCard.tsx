@@ -1,4 +1,4 @@
-export type CardState = 'default' | 'correct' | 'wrong' | 'dimmed'
+import type { CardState } from '../../entities/useGameStore'
 
 interface Props {
   number: number
@@ -25,17 +25,17 @@ export default function SongCard({ number, color, artist, title, state = 'defaul
       type="button"
       onClick={onClick}
       disabled={state !== 'default'}
-      className={`flex min-h-[240px] w-full flex-col justify-between rounded-[28px] p-7 text-left text-ink transition ${background} ${extra}`}
+      className={`flex min-h-[120px] w-full flex-col justify-between gap-3 rounded-2xl p-4 text-left text-ink transition lg:min-h-[240px] lg:rounded-[28px] lg:p-7 ${background} ${extra}`}
     >
       <span
         aria-hidden="true"
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-xl font-extrabold text-white"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-base font-extrabold text-white lg:h-11 lg:w-11 lg:text-xl"
       >
         {number}
       </span>
-      <span>
-        <strong className="block line-clamp-2 break-words text-[28px] leading-tight">{title}</strong>
-        <span className="text-lg">{artist}</span>
+      <span className="min-w-0">
+        <strong className="block line-clamp-2 break-words text-lg leading-tight lg:text-[28px]">{title}</strong>
+        <span className="block truncate text-sm lg:text-lg">{artist}</span>
       </span>
     </button>
   )

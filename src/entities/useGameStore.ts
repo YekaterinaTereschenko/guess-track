@@ -3,6 +3,8 @@ import type { Question } from './buildQuestions'
 
 export type Status = 'idle' | 'playing' | 'answered' | 'finished'
 
+export type CardState = 'default' | 'correct' | 'wrong' | 'dimmed'
+
 export interface LastAnswer {
   selectedId: number | null
   isCorrect: boolean
@@ -24,7 +26,7 @@ interface GameState {
   resetGame: () => void
 }
 
-const ROUND_TIME = 30
+export const ROUND_TIME = 30
 
 const initialState = {
   questions: [] as Question[],
