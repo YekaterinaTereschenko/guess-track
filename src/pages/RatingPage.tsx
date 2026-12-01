@@ -9,7 +9,7 @@ export default function RatingPage() {
   return (
     <section className="mx-auto flex max-w-[1312px] flex-col gap-6 px-4 py-4 lg:px-16">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-5xl font-extrabold leading-none tracking-[-2px] lg:text-[72px]">
+        <h1 className="text-4xl font-extrabold leading-none tracking-[-2px] lg:text-[72px]">
           Рекорды
         </h1>
         {records.length > 0 && (
