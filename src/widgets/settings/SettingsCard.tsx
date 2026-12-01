@@ -2,8 +2,9 @@ import type { SubmitEvent } from 'react'
 import Button from '../../shared/ui/Button'
 import RadioChip from '../../shared/ui/RadioChip'
 import { useNavigate } from 'react-router'
+import { GENRE_ARTISTS } from '../../entities/getTracks'
 
-const genres = ['Rock', 'Pop', 'Hip-Hop', 'Electronic', 'Jazz', 'Metal']
+const genres = Object.keys(GENRE_ARTISTS)
 const roundOptions = ['5', '10', '15']
 
 export default function SettingsCard() {

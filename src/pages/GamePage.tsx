@@ -28,6 +28,7 @@ export default function GamePage() {
     playAgain,
     getCardState,
     answer,
+    audioStarted,
     next,
   } = useGame()
 
@@ -61,6 +62,7 @@ export default function GamePage() {
         total={roundTime}
         getCardState={getCardState}
         onAnswer={answer}
+        audioStarted={audioStarted}
       />
 
       {status === 'answered' && lastAnswer && (

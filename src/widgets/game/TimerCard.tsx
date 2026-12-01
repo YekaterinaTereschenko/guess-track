@@ -5,11 +5,13 @@ interface Props {
   correct: Track
   secondsLeft: number
   total: number
+  audioStarted: () => void
 }
 
-const CIRCLE = 603.2
+const RADIUS = 96
+const CIRCLE = 2 * Math.PI * RADIUS
 
-export default function TimerCard({ correct, secondsLeft, total }: Props) {
+export default function TimerCard({ correct, secondsLeft, total, audioStarted }: Props) {
   return (
     <div className="flex items-center gap-4 rounded-2xl bg-white p-4 text-ink lg:w-[420px] lg:shrink-0 lg:flex-col lg:justify-between lg:gap-8 lg:rounded-[28px] lg:p-10">
       <h1 className="flex-1 text-xl font-extrabold leading-tight lg:flex-none lg:text-center lg:text-[32px]">
@@ -36,7 +38,7 @@ export default function TimerCard({ correct, secondsLeft, total }: Props) {
         </span>
       </div>
 
-      <PlayButton key={correct.trackId} previewUrl={correct.previewUrl} />
+      <PlayButton key={correct.trackId} previewUrl={correct.previewUrl} audioStarted={audioStarted} />
 
       <p className="hidden text-base text-ink/60 lg:block">Отрывок 30 секунд</p>
     </div>

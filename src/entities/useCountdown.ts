@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 export function useCountdown(seconds: number, onFinish?: () => void) {
     const [secondsLeft, setSecondsLeft] = useState(seconds)
     const [runId, setRunId] = useState(0)
-    const [isRunning, setRunning] = useState(true)
+    const [isRunning, setRunning] = useState(false)
     const onFinishRef = useRef(onFinish)
     const isFinished = secondsLeft === 0
 
@@ -29,11 +29,15 @@ export function useCountdown(seconds: number, onFinish?: () => void) {
         setRunning(false)
     }, [])
 
-    const reset = useCallback(() => {
+    const start = useCallback(() => {
         setRunning(true)
+    }, [])
+
+    const reset = useCallback(() => {
+        setRunning(false)
         setSecondsLeft(seconds)
         setRunId((id) => id + 1)
     }, [seconds])
 
-    return { secondsLeft, isFinished, reset, pause }
+    return { secondsLeft, isFinished, reset, pause, start }
 }

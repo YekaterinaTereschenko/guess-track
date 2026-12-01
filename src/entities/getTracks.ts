@@ -1,3 +1,7 @@
+import { shuffle } from '../shared/lib/shuffle'
+
+const ARTISTS_PER_LOAD = 6
+
 const BASE_URL = 'https://itunes.apple.com/search'
 
 export const GENRE_ARTISTS: Record<string, string[]> = {
@@ -86,9 +90,19 @@ export async function getTracksByGenre(genre: string): Promise<Track[]> {
   const artists = GENRE_ARTISTS[genre]
   if (!artists) throw new Error(`Неизвестный жанр: ${genre}`)
 
-  const results = await Promise.all(
-    artists.map((artist) => getTracks(artist, 25, 'artistTerm')),
+  const picked = shuffle(artists).slice(0, ARTISTS_PER_LOAD)
+
+  const results = await Promise.allSettled(
+    picked.map((artist) => getTracks(artist, 25, 'artistTerm')),
   )
-  
-  return results.flat()
+
+  const tracks = results.flatMap((result) =>
+    result.status === 'fulfilled' ? result.value : [],
+  )
+
+  if (tracks.length === 0) {
+    throw new Error('Не удалось загрузить треки, попробуйте позже')
+  }
+
+  return tracks
 }

@@ -33,7 +33,7 @@ export function useGame() {
   const records = useRecordsStore((s) => s.records)
   const addRecord = useRecordsStore((s) => s.addRecord)
 
-  const { secondsLeft, reset, pause } = useCountdown(ROUND_TIME, () => submitAnswer(null, 0))
+  const { secondsLeft, reset, pause, start } = useCountdown(ROUND_TIME, () => submitAnswer(null, 0))
 
   const { data: tracks, isPending, isError, error } = useTracks({ genre, artist })
 
@@ -87,6 +87,10 @@ export function useGame() {
     submitAnswer(trackId, secondsLeft)
   }
 
+  function audioStarted() {
+    if (status === 'playing') start()
+  }
+
   function next() {
     nextRound()
     reset()
@@ -121,6 +125,7 @@ export function useGame() {
     playAgain,
     getCardState,
     answer,
+    audioStarted,
     next,
   }
 }

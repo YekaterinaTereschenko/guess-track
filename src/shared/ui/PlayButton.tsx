@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 
 interface Props {
   previewUrl?: string
+  audioStarted: () => void
+
 }
 
-export default function PlayButton({ previewUrl }: Props) {
+export default function PlayButton({ previewUrl, audioStarted }: Props) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
 
@@ -37,6 +39,8 @@ export default function PlayButton({ previewUrl }: Props) {
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}
+        onPlaying={() => audioStarted?.()}
+        onError={() => audioStarted?.()}
       />
       <button
         type="button"
