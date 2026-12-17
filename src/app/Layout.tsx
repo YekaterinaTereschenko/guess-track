@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router'
-import Header from '../widgets/Header'
+import Header from '../widgets/header/Header'
 
 export default function Layout() {
   return (

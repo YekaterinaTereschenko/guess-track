@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import LinkButton from '../shared/ui/LinkButton'
+import LinkButton from '../../shared/ui/LinkButton'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -28,6 +28,9 @@ export default function Header() {
         <ul className="flex items-center gap-4">
           <li>
             <LinkButton to="/settings" variant="primary">Играть</LinkButton>
+          </li>
+          <li>
+            <LinkButton to="/multiplayer" variant="primary">Мультиплеер</LinkButton>
           </li>
           <li>
             <LinkButton to="/rating" variant="solid">Рекорды</LinkButton>
@@ -61,6 +64,11 @@ export default function Header() {
             <li>
               <LinkButton to="/settings" variant="primary" onClick={close} className="h-12 w-full">
                 Играть
+              </LinkButton>
+            </li>
+            <li>
+              <LinkButton to="/multiplayer" variant="primary" onClick={close} className="h-12 w-full">
+                Мультиплеер
               </LinkButton>
             </li>
             <li>

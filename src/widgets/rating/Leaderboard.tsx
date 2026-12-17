@@ -1,5 +1,5 @@
 import LeaderboardRow, { ROW_GRID } from './LeaderboardRow'
-import type { GameRecord } from '../../entities/useRecordsStore'
+import type { GameRecord } from '../../entities/records/model/useRecordsStore'
 
 interface Props {
   records: GameRecord[]

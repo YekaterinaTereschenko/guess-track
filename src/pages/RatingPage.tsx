@@ -1,4 +1,4 @@
-import { useRecordsStore } from '../entities/useRecordsStore'
+import { useRecordsStore } from '../entities/records/model/useRecordsStore'
 import EmptyState from '../shared/ui/EmptyState'
 import LinkButton from '../shared/ui/LinkButton'
 import Leaderboard from '../widgets/rating/Leaderboard'

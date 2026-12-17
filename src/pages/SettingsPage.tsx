@@ -1,4 +1,4 @@
-import SettingsCard from '../widgets/settings/SettingsCard'
+import SettingsCard from '../widgets/settings/SingleSettingForm'
 
 export default function SettingsPage() {
   return (

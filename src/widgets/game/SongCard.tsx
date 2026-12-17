@@ -1,4 +1,4 @@
-import type { CardState } from '../../entities/useGameStore'
+import type { CardState } from '../../entities/game/model/game.types'
 
 interface Props {
   number: number
@@ -10,11 +10,11 @@ interface Props {
 }
 
 export default function SongCard({ number, color, artist, title, state = 'default', onClick }: Props) {
-  const background =
-    state === 'correct' ? 'bg-success' : state === 'wrong' ? 'bg-danger' : color
+  const background = state === 'correct' ? 'bg-success' : state === 'wrong' ? 'bg-danger' : color
 
   const extra = {
     default: 'cursor-pointer hover:opacity-90',
+    selected: 'ring-4 ring-ink ring-offset-4 ring-offset-brand',
     correct: 'scale-[1.02]',
     wrong: '',
     dimmed: 'opacity-40',

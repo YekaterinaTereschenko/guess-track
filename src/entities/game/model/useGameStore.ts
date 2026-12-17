@@ -1,9 +1,8 @@
 import { create } from 'zustand'
-import type { Question } from './buildQuestions'
+import type { Question } from '../../track/lib/buildQuestions'
+import type { Status } from './game.types'
 
-export type Status = 'idle' | 'playing' | 'answered' | 'finished'
 
-export type CardState = 'default' | 'correct' | 'wrong' | 'dimmed'
 
 export interface LastAnswer {
   selectedId: number | null

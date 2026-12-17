@@ -1,5 +1,5 @@
-import { shuffle } from '../shared/lib/shuffle'
-import type { Track } from './getTracks'
+import { shuffle } from '../../../shared/lib/shuffle'
+import type { Track } from '../api/getTracks'
 
 export interface Question {
   correct: Track

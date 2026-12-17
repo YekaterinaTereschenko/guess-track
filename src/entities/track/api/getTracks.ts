@@ -1,4 +1,4 @@
-import { shuffle } from '../shared/lib/shuffle'
+import { shuffle } from '../../../shared/lib/shuffle'
 
 const ARTISTS_PER_LOAD = 6
 

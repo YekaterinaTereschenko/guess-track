@@ -4,7 +4,7 @@ import ErrorState from '../shared/ui/ErrorState'
 import Loader from '../shared/ui/Loader'
 import AnswerFeedback from '../widgets/game/AnswerFeedback'
 import GameResult from '../widgets/game/GameResult'
-import { useGame } from '../entities/useGame'
+import { useGame } from '../features/single-game/model/useGame'
 
 export default function GamePage() {
   const {
@@ -32,12 +32,17 @@ export default function GamePage() {
     next,
   } = useGame()
 
+  const outcome = lastAnswer?.selectedId === null ? 'missed' : lastAnswer?.isCorrect ? 'correct' : 'wrong'
+
   if (isPending) return <Loader />
+
   if (isError) return <ErrorState message={error?.message} />
+
   if (!hasQuestions) {
     return <ErrorState message="Не нашли песни этого исполнителя :( Попробуйте выбрать что-то другое" />
   }
   if (status === 'idle' || !current) return <Loader />
+
   if (status === 'finished') {
     return (
       <GameResult
@@ -57,7 +62,9 @@ export default function GamePage() {
       <GameHeader round={round} totalRounds={totalRounds} streak={streak} score={score} />
 
       <GameMain
-        current={current}
+        roundKey={current.correct.trackId}
+        previewUrl={current.correct.previewUrl}
+        options={current.options}
         secondsLeft={secondsLeft}
         total={roundTime}
         getCardState={getCardState}
@@ -66,7 +73,12 @@ export default function GamePage() {
       />
 
       {status === 'answered' && lastAnswer && (
-        <AnswerFeedback lastAnswer={lastAnswer} current={current} onNext={next} />
+        <AnswerFeedback
+          outcome={outcome}
+          points={lastAnswer.points}
+          correctTrack={current.correct}
+          onNext={next}
+        />
       )}
     </section>
   )

@@ -1,4 +1,4 @@
-import ResultCard from './ResultCard'
+import ResultCard from '../../shared/ui/ResultCard'
 import Button from '../../shared/ui/Button'
 import LinkButton from '../../shared/ui/LinkButton'
 

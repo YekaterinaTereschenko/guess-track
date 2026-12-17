@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { ROUND_TIME, useGameStore, type CardState } from './useGameStore'
-import { useCountdown } from './useCountdown'
-import { useTracks } from './useTracks'
-import { buildQuestions } from './buildQuestions'
-import { useRecordsStore } from './useRecordsStore'
-import type { Track } from './getTracks'
+import { ROUND_TIME, useGameStore } from '../../../entities/game/model/useGameStore'
+import { useCountdown } from '../../../shared/lib/useCountdown'
+import { useTracks } from '../../../entities/track/api/useTracks'
+import { buildQuestions } from '../../../entities/track/lib/buildQuestions'
+import { useRecordsStore } from '../../../entities/records/model/useRecordsStore'
+import type { CardState } from '../../../entities/game/model/game.types'
 
 export function useGame() {
   const [searchParams] = useSearchParams()
@@ -14,7 +14,6 @@ export function useGame() {
   const roundsCount = Number(searchParams.get('rounds') ?? 10)
   const label = artist ?? genre
 
-  const savedRef = useRef(false)
   const [isNewRecord, setIsNewRecord] = useState(false)
 
   const round = useGameStore((s) => s.round)
@@ -44,8 +43,6 @@ export function useGame() {
 
   useEffect(() => {
     if (builtQuestions.length > 0 && status === 'idle') {
-      savedRef.current = false
-      setIsNewRecord(false)
       startGame(builtQuestions)
       reset()
     }
@@ -55,30 +52,12 @@ export function useGame() {
     return () => resetGame()
   }, [resetGame])
 
-  useEffect(() => {
-    if (status !== 'finished' || savedRef.current) return
-    savedRef.current = true
-
-    const bestScore = records[0]?.score ?? 0
-    setIsNewRecord(score > bestScore)
-
-    addRecord({
-      id: crypto.randomUUID(),
-      label,
-      rounds: questions.length,
-      correctCount,
-      bestStreak,
-      score,
-      date: Date.now(),
-    })
-  }, [status, records, score, label, questions.length, correctCount, bestStreak, addRecord])
-
   const current = questions[round]
 
-  function getCardState(track: Track): CardState {
+  function getCardState(trackId: number): CardState {
     if (status !== 'answered' || !current) return 'default'
-    if (track.trackId === current.correct.trackId) return 'correct'
-    if (track.trackId === lastAnswer?.selectedId) return 'wrong'
+    if (trackId === current.correct.trackId) return 'correct'
+    if (trackId === lastAnswer?.selectedId) return 'wrong'
     return 'dimmed'
   }
 
@@ -91,14 +70,31 @@ export function useGame() {
     if (status === 'playing') start()
   }
 
+  function saveRecord() {
+    const bestScore = records[0]?.score ?? 0
+    setIsNewRecord(score > bestScore)
+
+    addRecord({
+      id: crypto.randomUUID(),
+      label,
+      rounds: questions.length,
+      correctCount,
+      bestStreak,
+      score,
+      date: Date.now(),
+    })
+  }
+
   function next() {
+    const isLastRound = round + 1 >= questions.length
+    if (isLastRound) saveRecord()
+
     nextRound()
     reset()
   }
 
   function playAgain() {
     if (!tracks) return
-    savedRef.current = false
     setIsNewRecord(false)
     startGame(buildQuestions(tracks, roundsCount))
     reset()

@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 interface Props {
   previewUrl?: string
-  audioStarted: () => void
-
+  audioStarted?: () => void
 }
 
 export default function PlayButton({ previewUrl, audioStarted }: Props) {

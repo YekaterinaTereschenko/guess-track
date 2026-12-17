@@ -1,5 +1,6 @@
 import Stat from '../shared/ui/Stat'
 import LinkButton from '../shared/ui/LinkButton'
+import NowPlayingCard from '../widgets/home/NowPlayingCard'
 
 export default function HomePage() {
   return (
@@ -13,6 +14,7 @@ export default function HomePage() {
         </p>
         <div className="flex gap-3 lg:gap-4">
           <LinkButton to="/settings" variant="primary">Играть</LinkButton>
+          <LinkButton to="/multiplayer" variant="primary">Мультиплеер</LinkButton>
           <LinkButton to="/rating" variant="outline">Рекорды</LinkButton>
         </div>
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-6 lg:mt-14 lg:gap-12">
@@ -22,15 +24,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="relative isolate mx-auto w-full max-w-[320px] lg:mx-0 lg:max-w-[520px]">
-        <img
-          src="/pink-bg.png"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 h-full w-full rotate-6"
-        />
-        <img src="/home-page-img.png" alt="Превью игры" className="relative w-full" />
-      </div>
+      <NowPlayingCard />
     </section>
   )
 }
