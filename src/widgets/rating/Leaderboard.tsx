@@ -8,7 +8,9 @@ interface Props {
 export default function Leaderboard({ records }: Props) {
   return (
     <div className="rounded-2xl bg-white px-3 pt-4 pb-4 text-ink lg:rounded-[28px] lg:px-6 lg:pt-6 lg:pb-7">
-      <div className={`${ROW_GRID} px-3 pb-2 text-xs font-bold text-ink/60 lg:px-6 lg:pb-3 lg:text-sm`}>
+      <div
+        className={`${ROW_GRID} px-3 pb-2 text-xs font-bold text-ink/60 lg:px-6 lg:pb-3 lg:text-sm`}
+      >
         <span>МЕСТО</span>
         <span>ЖАНР</span>
         <span>РАУНДОВ</span>

@@ -2,8 +2,6 @@ import { create } from 'zustand'
 import type { Question } from '../../track/lib/buildQuestions'
 import type { Status } from './game.types'
 
-
-
 export interface LastAnswer {
   selectedId: number | null
   isCorrect: boolean

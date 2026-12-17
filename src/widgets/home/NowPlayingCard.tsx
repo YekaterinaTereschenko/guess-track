@@ -16,7 +16,10 @@ const BARS = [
 export default function NowPlayingCard() {
   return (
     <div className="relative isolate mx-auto aspect-[4/5] w-full max-w-[340px] lg:mx-0 lg:aspect-auto lg:h-[540px] lg:max-w-[520px]">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 rotate-[4deg] rounded-[32px] bg-pink lg:rounded-[48px]" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 rotate-[4deg] rounded-[32px] bg-pink lg:rounded-[48px]"
+      />
 
       <div className="flex h-full flex-col justify-between rounded-[32px] bg-white p-6 text-ink lg:rounded-[48px] lg:p-10">
         <p className="text-base font-bold text-ink/60 lg:text-xl">Что играет?</p>

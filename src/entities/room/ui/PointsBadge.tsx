@@ -1,4 +1,4 @@
-import type { Outcome } from "../../game/model/game.types"
+import type { Outcome } from '../../game/model/game.types'
 
 interface Props {
   outcome: Outcome

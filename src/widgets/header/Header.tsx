@@ -27,13 +27,19 @@ export default function Header() {
       <nav className="hidden lg:block">
         <ul className="flex items-center gap-4">
           <li>
-            <LinkButton to="/settings" variant="primary">Играть</LinkButton>
+            <LinkButton to="/settings" variant="primary">
+              Играть
+            </LinkButton>
           </li>
           <li>
-            <LinkButton to="/multiplayer" variant="primary">Мультиплеер</LinkButton>
+            <LinkButton to="/multiplayer" variant="primary">
+              Мультиплеер
+            </LinkButton>
           </li>
           <li>
-            <LinkButton to="/rating" variant="solid">Рекорды</LinkButton>
+            <LinkButton to="/rating" variant="solid">
+              Рекорды
+            </LinkButton>
           </li>
         </ul>
       </nav>
@@ -48,9 +54,19 @@ export default function Header() {
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6">
           {isOpen ? (
-            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
           ) : (
-            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
           )}
         </svg>
       </button>
@@ -67,7 +83,12 @@ export default function Header() {
               </LinkButton>
             </li>
             <li>
-              <LinkButton to="/multiplayer" variant="primary" onClick={close} className="h-12 w-full">
+              <LinkButton
+                to="/multiplayer"
+                variant="primary"
+                onClick={close}
+                className="h-12 w-full"
+              >
                 Мультиплеер
               </LinkButton>
             </li>

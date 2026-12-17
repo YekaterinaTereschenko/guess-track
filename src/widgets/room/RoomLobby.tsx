@@ -48,10 +48,12 @@ export default function RoomLobby({ room, myId, onLeave }: Props) {
         >
           {room.code}
         </button>
-        <p className="text-base text-muted lg:text-lg">Отправьте его друзьям, чтобы они присоединились</p>
+        <p className="text-base text-muted lg:text-lg">
+          Отправьте его друзьям, чтобы они присоединились
+        </p>
       </div>
 
-      <PlayersList players={room.players} hostId={room.hostId} myId={myId}/>
+      <PlayersList players={room.players} hostId={room.hostId} myId={myId} />
 
       {myId === room.hostId ? (
         <MultiplayerSettingForm code={room.code} />

@@ -1,5 +1,5 @@
-import { create } from "zustand"
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { create } from 'zustand'
+import { persist, createJSONStorage } from 'zustand/middleware'
 
 export interface GameRecord {
   id: string
@@ -22,14 +22,12 @@ export const useRecordsStore = create<RecordsState>()(
       records: [],
       addRecord: (record) =>
         set((state) => ({
-          records: [...state.records, record]
-            .sort((a, b) => b.score - a.score)
-            .slice(0, 10),
+          records: [...state.records, record].sort((a, b) => b.score - a.score).slice(0, 10),
         })),
     }),
     {
       name: 'records-storage',
       storage: createJSONStorage(() => localStorage),
-    }
-  )
+    },
+  ),
 )

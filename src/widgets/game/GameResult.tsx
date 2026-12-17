@@ -33,7 +33,9 @@ export default function GameResult({
         </span>
       )}
 
-      <h1 className="mt-4 text-2xl font-semibold text-muted lg:mt-5 lg:text-[32px]">Игра окончена</h1>
+      <h1 className="mt-4 text-2xl font-semibold text-muted lg:mt-5 lg:text-[32px]">
+        Игра окончена
+      </h1>
       <p className="text-[96px] font-black leading-none tracking-[-4px] text-accent lg:text-[220px] lg:tracking-[-8px]">
         {score}
       </p>

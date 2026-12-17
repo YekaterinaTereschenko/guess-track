@@ -10,12 +10,19 @@ export default function HomePage() {
           Угадай <span className="text-accent">песню</span> за 30 секунд
         </h1>
         <p className="mt-5 mb-8 text-lg leading-normal text-muted lg:mt-7 lg:mb-10 lg:text-[22px]">
-          Короткие отрывки из каталога iTunes, четыре варианта ответа и бонусы за серию правильных ответов.
+          Короткие отрывки из каталога iTunes, четыре варианта ответа и бонусы за серию правильных
+          ответов.
         </p>
         <div className="flex gap-3 lg:gap-4">
-          <LinkButton to="/settings" variant="primary">Играть</LinkButton>
-          <LinkButton to="/multiplayer" variant="primary">Мультиплеер</LinkButton>
-          <LinkButton to="/rating" variant="outline">Рекорды</LinkButton>
+          <LinkButton to="/settings" variant="primary">
+            Играть
+          </LinkButton>
+          <LinkButton to="/multiplayer" variant="primary">
+            Мультиплеер
+          </LinkButton>
+          <LinkButton to="/rating" variant="outline">
+            Рекорды
+          </LinkButton>
         </div>
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-6 lg:mt-14 lg:gap-12">
           <Stat value="30 с" label="отрывок песни" />

@@ -9,7 +9,14 @@ interface Props {
   onClick?: () => void
 }
 
-export default function SongCard({ number, color, artist, title, state = 'default', onClick }: Props) {
+export default function SongCard({
+  number,
+  color,
+  artist,
+  title,
+  state = 'default',
+  onClick,
+}: Props) {
   const background = state === 'correct' ? 'bg-success' : state === 'wrong' ? 'bg-danger' : color
 
   const extra = {
@@ -34,7 +41,9 @@ export default function SongCard({ number, color, artist, title, state = 'defaul
         {number}
       </span>
       <span className="min-w-0">
-        <strong className="block line-clamp-2 break-words text-lg leading-tight lg:text-[28px]">{title}</strong>
+        <strong className="block line-clamp-2 break-words text-lg leading-tight lg:text-[28px]">
+          {title}
+        </strong>
         <span className="block truncate text-sm lg:text-lg">{artist}</span>
       </span>
     </button>

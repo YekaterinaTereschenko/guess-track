@@ -21,7 +21,9 @@ export default function LeaderboardRow({ position, label, rounds, date, score }:
   })
 
   return (
-    <li className={`${ROW_GRID} h-12 rounded-xl px-3 text-base lg:h-16 lg:rounded-2xl lg:px-6 lg:text-xl ${getRowColor(position)}`}>
+    <li
+      className={`${ROW_GRID} h-12 rounded-xl px-3 text-base lg:h-16 lg:rounded-2xl lg:px-6 lg:text-xl ${getRowColor(position)}`}
+    >
       <strong>{position}</strong>
       <span className="truncate">{label}</span>
       <span>{rounds}</span>

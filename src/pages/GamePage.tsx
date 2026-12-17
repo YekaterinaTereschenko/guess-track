@@ -32,14 +32,17 @@ export default function GamePage() {
     next,
   } = useGame()
 
-  const outcome = lastAnswer?.selectedId === null ? 'missed' : lastAnswer?.isCorrect ? 'correct' : 'wrong'
+  const outcome =
+    lastAnswer?.selectedId === null ? 'missed' : lastAnswer?.isCorrect ? 'correct' : 'wrong'
 
   if (isPending) return <Loader />
 
   if (isError) return <ErrorState message={error?.message} />
 
   if (!hasQuestions) {
-    return <ErrorState message="Не нашли песни этого исполнителя :( Попробуйте выбрать что-то другое" />
+    return (
+      <ErrorState message="Не нашли песни этого исполнителя :( Попробуйте выбрать что-то другое" />
+    )
   }
   if (status === 'idle' || !current) return <Loader />
 

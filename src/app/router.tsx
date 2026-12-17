@@ -1,11 +1,11 @@
 import { createBrowserRouter } from 'react-router'
-import HomePage from "../pages/HomePage";
-import Layout from "./Layout";
-import RatingPage from '../pages/RatingPage';
-import GamePage from '../pages/GamePage';
-import SettingsPage from '../pages/SettingsPage';
-import MultiplayerPage from '../pages/MultiplayerPage';
-import RoomPage from '../pages/RoomPage';
+import HomePage from '../pages/HomePage'
+import Layout from './Layout'
+import RatingPage from '../pages/RatingPage'
+import GamePage from '../pages/GamePage'
+import SettingsPage from '../pages/SettingsPage'
+import MultiplayerPage from '../pages/MultiplayerPage'
+import RoomPage from '../pages/RoomPage'
 
 export const router = createBrowserRouter([
   {
